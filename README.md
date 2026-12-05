@@ -16,7 +16,7 @@ I asked Muse, my AI assistant, what to do. Muse suggested:
 
 1. Don't rewrite what already works — DocsAfterDark already solves Google Docs.
 2. For Gmail, write a small extension that only darkens the email body.
-3. Make the white text softer by default, instead of pure white.
+3. Make the white text softer by default, instead of pure white. (Tried in v1.1.0, removed in v1.0.1 — see [CHANGELOG.md](CHANGELOG.md).)
 4. Open source it for free first. The money is not in selling this tiny extension itself — it is in the traffic and trust behind it: a video about how Muse helped solve a real eye problem, a chapter in a tuning manual, a link back to the channel and the books. Selling this extension alone would not even buy a bubble tea.
 
 So Muse helped come up with the idea and wrote the code. This repository is that result.
@@ -30,29 +30,31 @@ So Muse helped come up with the idea and wrote the code. This repository is that
 - Emails that are already dark are detected and skipped, so a dark email is not flipped to white.
 - The compose window is left alone — Gmail's built-in dark theme already handles it.
 
-## Soft white, not pure white
+## Before you install: turn on Gmail's built-in dark theme first
 
-Gmail's built-in dark theme uses pure white text. This extension defaults to **88% brightness — about `#d9d9d9`** — a softer white that is easier on the eyes.
+This extension only darkens the email body. The interface is left to Gmail's built-in dark theme.
 
-You can change it in the extension popup:
+1. Open Gmail on the web.
+2. Click the gear icon (top right).
+3. Next to Theme, click **View all**.
+4. Click **Dark**.
+5. Click **Save**, then refresh Gmail and check the sidebar and message list are dark.
 
-- **100%** — original bright white, same as built-in
-- **88%** — soft white (default)
-- **80%** — even softer
-
-The sender name and subject in the inbox list are also dimmed to `#d8d8d8`.
+When you open an email now, the body is still white — that is normal, and that is the gap this extension fills. Do not install before the built-in dark theme is on.
 
 ## Install
 
-This is not on the Chrome Web Store yet. Install it as an unpacked extension:
+This is not on the Chrome Web Store yet. Install it as an unpacked extension. Easiest way — no GitHub knowledge needed:
 
-1. Download this repository (Code → Download ZIP) and unzip it. Keep the folder — Chrome reads from it directly.
+1. Download [gmail-dark.zip](gmail-dark.zip) from this repository (click the file in the file list above, then **Download**). Unzip it.
 2. In Chrome, go to `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** (top left) and select the unzipped folder.
 5. Go back to Gmail and refresh.
 
-Full steps, including Edge / Brave, upgrading from v1.0 to v1.1, and turning on Gmail's built-in dark theme first: [docs/INSTALL.en.md](docs/INSTALL.en.md) / [docs/INSTALL.zh-Hant.md](docs/INSTALL.zh-Hant.md)
+You can also download the whole repository (Code → Download ZIP) and unzip that instead — the zip above is inside it too.
+
+Full steps, including Edge / Brave, upgrading to v1.0.1, and turning on Gmail's built-in dark theme first: [docs/INSTALL.en.md](docs/INSTALL.en.md) / [docs/INSTALL.zh-Hant.md](docs/INSTALL.zh-Hant.md)
 
 > First turn on Gmail's built-in dark theme, otherwise only the email body will be dark and the rest will still be white: Gmail → gear icon → Theme → View all → **Dark** → Save.
 
@@ -61,7 +63,7 @@ Full steps, including Edge / Brave, upgrading from v1.0 to v1.1, and turning on 
 Click the extension icon in Chrome, then:
 
 - **Email body dark** — turn the whole thing on or off.
-- **White text brightness** — 100% / 88% / 80%.
+- No brightness control in v1.0.1 — v1.0 only darkens the body.
 - **Don't invert images back** — leave this off in most cases. Turning it on makes white-background logos look brighter.
 
 If one email looks wrong, turn the extension off for that email and turn it back on after. Some senders write unusual HTML, and inversion has limits.
@@ -72,6 +74,28 @@ If one email looks wrong, turn the extension off for that email and turn it back
 2. Detection of already-dark emails can misjudge. If an email looks wrong, toggle the extension off temporarily.
 3. White-background logos can look brighter if you choose not to invert images back. The default (invert images back) is more natural for most emails.
 4. Web only. It does not affect the Gmail app on phones. Android Gmail already does a partial inversion of email bodies.
+
+## Known issue in v1.0.1 — help wanted
+
+v1.0.1 has one small, known gap, and I am leaving it open for anyone who wants to take it over.
+
+**What happens:** v1.0.1 only darkens the email body (`.a3s`). When you open an email, the body goes black, but the rest of the opened message does not:
+
+- The header of the opened message — subject, sender, date — stays on a white background. The subject text is light grey on white, and is almost unreadable.
+- The reply / forward bar at the bottom also stays white.
+
+So the body is dark, but the white header and footer around it are still bright. For someone who needs dark mode, that white strip is the part that still hurts.
+
+**What was already tried, and did not work:**
+
+- v1.0.2 (test only, never submitted): darkened `div.ha` / `div.adn` in CSS. It darkened the sender row, but `div.ha` turned out to be only the narrow box around the subject text, not the full-width header strip. The result was worse — the subject looked like white text on a black highlight bar, on a white background.
+- v1.0.3 (test only, never submitted): used JavaScript to find the smallest ancestor containing both `h2.hP` and `.adn`, then darkened any pure-white element inside that container. The header and the footer still did not go dark.
+
+Both test versions are not in this repository. The submitted version is still v1.0.1.
+
+**If you want to fix it:** the relevant files are `content.css` and `content.js`. The body rule is the `filter: invert(1)` rule on `.a3s`. The missing part is the opened-message chrome around it — the full-width subject strip and the reply bar — without touching the sidebar or the message list (an earlier attempt that darkened the whole page made the sidebar text unreadable, so that route is already ruled out). Gmail's short class names change, so a fix that depends on one class name alone is fragile. Pull requests are welcome.
+
+No screenshots are included with this issue on purpose — the original screenshots contained personal email details.
 
 ## Alternatives — there are already similar tools
 
@@ -86,8 +110,8 @@ This is not the first tool to darken Gmail email bodies, and this README does no
 
 - **Smallest scope:** only Gmail, only the email body. No AI, no account, no extra features.
 - **Open source:** you can read all the code. Nothing is sent anywhere.
-- **Soft white by default:** white text defaults to 88% brightness, adjustable to 100% / 88% / 80%.
-- **Works with Gmail's built-in dark theme:** turn Gmail's own Dark theme on first, and this extension only adds the email body on top.
+- **Smallest scope, v1.0 behaviour:** only the email body is darkened. No brightness control in v1.0.1.
+- **Works with Gmail's built-in dark theme:** turn Gmail's own Dark theme on first, and this extension only adds the email body on top. (v1.0.1, no brightness control.)
 
 If you want an all-in-one tool, GPT Workspace or Dark Reader may suit you better. If you want the smallest tool that does this one job, this is it.
 
@@ -103,6 +127,7 @@ GitHub Sponsors only — no other donation account is set up for this project.
 
 ## Files
 
+- `gmail-dark.zip` — Ready-to-install v1.0.1 package, the same file submitted to Microsoft (SHA256 `cdff2862cceeac069ec4890d4b1c5a4473d93269f2b671c8f701e28e29a1d0d3`, 7,378 bytes)
 - `manifest.json` — Extension settings, Manifest V3
 - `content.js` — On/off logic and already-dark email detection
 - `content.css` — Email body inversion styles
@@ -111,7 +136,7 @@ GitHub Sponsors only — no other donation account is set up for this project.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Current version: **v1.1.0**.
+See [CHANGELOG.md](CHANGELOG.md). Current version: **v1.0.1**.
 
 ## License
 

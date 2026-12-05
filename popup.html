@@ -8,29 +8,19 @@
   h1 { font-size: 15px; margin: 0 0 12px 0; }
   label { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.6; cursor: pointer; }
   input { width: 18px; height: 18px; margin-top: 2px; }
-  select { width: 100%; padding: 6px; margin-top: 4px; background: #2d2d2d; color: #eee; border: 1px solid #555; border-radius: 4px; }
   .note { font-size: 12px; color: #aaa; line-height: 1.6; margin-top: 12px; }
   .row { margin: 10px 0; }
-  .label-title { font-size: 14px; }
 </style>
 </head>
 <body>
-  <h1>Gmail 信件內文深色 v1.1</h1>
+  <h1>Gmail 信件內文深色 v1.0.1</h1>
   <div class="row">
     <label><input type="checkbox" id="enabled" checked> 信件內文變暗</label>
   </div>
   <div class="row">
-    <div class="label-title">白字亮度</div>
-    <select id="brightness">
-      <option value="1">100% — 原亮白（跟內建一樣亮）</option>
-      <option value="0.88" selected>88% — 柔和白（預設，比較不刺眼）</option>
-      <option value="0.8">80% — 更柔和</option>
-    </select>
-  </div>
-  <div class="row">
     <label><input type="checkbox" id="keepImages"> 圖片不要反轉回來</label>
   </div>
-  <p class="note">只改你看到的畫面，不改信件本身。已經是深底的信會自動跳過不反轉。如果某封信顏色怪怪的，先把第一個開關關掉再看。</p>
+  <p class="note">請先開 Gmail 內建深色（齒輪 &gt; 主題 &gt; Dark），介面由內建負責，這支只暗信件內文。只改你看到的畫面，不改信件本身。</p>
   <script src="popup.js"></script>
 </body>
 </html>

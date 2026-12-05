@@ -1,19 +1,12 @@
-// Gmail 信件內文深色 v1.1.0
-// v1.1 新增：亮度可調，預設 0.88（柔和白），解決內建深色白字太亮的問題
+// Gmail 信件內文深色 v1.0.1
+// v1.0 + 圖示。只暗信件內文，介面交給 Gmail 內建深色。
+// 請先開 Gmail 內建深色（齒輪 > 主題 > Dark）。
+// 沒有 v1.1 的亮度調整、沒有 v1.2 的整頁介面變暗。
 
 (function () {
   const ROOT = document.documentElement;
   let enabled = true;
   let keepImages = false;
-  let brightness = 0.88;
-
-  function apply() {
-    ROOT.classList.toggle('gmail-dark-body-on', enabled);
-    ROOT.classList.toggle('gmail-dark-body-keep-images', keepImages);
-    ROOT.style.setProperty('--gmail-dark-brightness', String(brightness));
-    const imgBrightness = brightness > 0 ? (1 / brightness).toFixed(2) : '1.14';
-    ROOT.style.setProperty('--gmail-dark-img-brightness', String(imgBrightness));
-  }
 
   function isDarkColor(rgbString) {
     if (!rgbString) return false;
@@ -24,6 +17,11 @@
     const b = parseInt(m[3], 10);
     const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
     return luminance < 110;
+  }
+
+  function apply() {
+    ROOT.classList.toggle('gmail-dark-body-on', enabled);
+    ROOT.classList.toggle('gmail-dark-body-keep-images', keepImages);
   }
 
   function checkAlreadyDark(emailEl) {
@@ -53,37 +51,35 @@
     }
   }
 
-  function scan() {
+  function scanEmails() {
     const emails = document.querySelectorAll('.a3s');
     emails.forEach(checkAlreadyDark);
   }
 
   const observer = new MutationObserver(() => {
-    if (enabled) scan();
+    if (enabled) scanEmails();
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
 
   if (chrome && chrome.storage && chrome.storage.sync) {
-    chrome.storage.sync.get({ enabled: true, keepImages: false, brightness: 0.88 }, (items) => {
+    chrome.storage.sync.get({ enabled: true, keepImages: false }, (items) => {
       enabled = items.enabled !== false;
       keepImages = items.keepImages === true;
-      brightness = typeof items.brightness === 'number' ? items.brightness : 0.88;
       apply();
-      scan();
+      scanEmails();
     });
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== 'sync') return;
       if (changes.enabled) enabled = changes.enabled.newValue !== false;
       if (changes.keepImages) keepImages = changes.keepImages.newValue === true;
-      if (changes.brightness) brightness = changes.brightness.newValue;
       apply();
-      scan();
+      scanEmails();
     });
   } else {
     apply();
-    scan();
+    scanEmails();
   }
 
-  setTimeout(scan, 800);
-  setTimeout(scan, 2000);
+  setTimeout(scanEmails, 800);
+  setTimeout(scanEmails, 2000);
 })();

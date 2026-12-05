@@ -24,7 +24,7 @@ Turn on Gmail's built-in dark theme first. Otherwise only the email body will be
 6. Select the unzipped folder (the one containing `manifest.json`).
 7. Go back to Gmail and refresh the page. Open any email — the body should now be dark.
 
-To adjust brightness, click the extension icon in the Chrome toolbar, then choose **100% / 88% / 80%** under White text brightness. The default is 88%.
+Click the extension icon in the Chrome toolbar to turn it on or off, or to choose **Don't invert images back** (leave this off in most cases). v1.0.1 has no brightness control.
 
 ## Edge / Brave (Chromium browsers)
 
@@ -33,13 +33,13 @@ The steps are the same, only the address changes:
 - Edge: go to `edge://extensions`, turn on Developer mode, then **Load unpacked**.
 - Brave: go to `brave://extensions`, turn on Developer mode, then **Load unpacked**.
 
-## Upgrading from v1.0 to v1.1
+## Upgrading to v1.0.1
 
-If you already installed v1.0, remove it first — otherwise Chrome may keep loading the old version:
+If you already installed an older version, remove it first — otherwise Chrome may keep loading the old version:
 
 1. Go to `chrome://extensions`.
 2. Find **Gmail Email Body Dark Mode** and click **Remove**.
-3. Follow the Chrome steps above to load the new v1.1 folder.
+3. Follow the Chrome steps above to load the new v1.0.1 folder.
 
 ## Uninstall
 

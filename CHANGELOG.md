@@ -1,5 +1,39 @@
 # Changelog
 
+> Current version: **v1.0.1** (2026-12-05). The version number looks backwards on purpose: v1.1.0 and v1.2.0 came before it, but both were abandoned and reverted to v1.0 behaviour. v1.0.1 is the latest, even though its number is lower. Entries below are newest first.
+
+## v1.0.1 — 2026-12-05
+
+- v1.0 + icon (dark grey background, white envelope, small yellow moon, 16 / 32 / 48 / 128px).
+- Reverted to v1.0 behaviour: only darkens the email body, interface is left to Gmail's built-in dark theme. Turn on Gmail's built-in Dark theme first.
+- Removed v1.1 brightness control and v1.2 whole-page UI darkening: v1.2 left the left sidebar text black on a dark background, and flickered light/dark after switching back to Default.
+- Zip now contains files only, no top-level folder.
+
+### v1.0.1 — 2026-12-05（繁體中文）
+
+- v1.0＋圖示（深灰底、白信封、右上角黃色小月亮，16 / 32 / 48 / 128px）。
+- 改回 v1.0 的做法：只暗信件內文，介面交給 Gmail 內建深色，請先開內建 Dark。
+- 拿掉 v1.1 的亮度調整跟 v1.2 的整頁介面變暗：v1.2 會讓左邊側邊欄黑字在暗底上看不到，改回預設後還一下淺一下暗。
+- zip 改成只包檔案，不包資料夾。
+
+## v1.2.0 — 2026-12-05
+
+- No longer requires Gmail's built-in dark theme to be turned on first.
+- Auto-detects whether Gmail's built-in dark theme is on:
+  - If on: only darkens the email body, leaves the interface alone (same as v1.1.0).
+  - If off: also darkens the whole Gmail interface — background `#202124`, text `#d8d8d8`, search bar and compose box `#2d2d2d` — so you no longer get light-grey text on a white background.
+- Popup now shows the detection result: "Built-in dark on, only email body darkened" or "Built-in dark off, whole page darkened".
+- Email body, brightness control (100% / 88% / 80%), and already-dark email detection are unchanged from v1.1.0.
+
+### v1.2.0 — 2026-12-05（繁體中文）
+
+- 不用先開 Gmail 內建深色也能全暗。
+- 會自動偵測內建深色有沒有開：
+  - 有開：只暗信件內文，介面不動（跟 v1.1.0 一樣）。
+  - 沒開：整頁介面也一起變暗，背景 `#202124`、文字 `#d8d8d8`、搜尋列跟寫信框 `#2d2d2d`，不會再出現白底淺灰字。
+- 小視窗會顯示偵測結果：「內建深色已開，只暗信件內文」或「內建深色未開，整頁一起暗」。
+- 信件內文、亮度調整（100% / 88% / 80%）、深底信自動跳過，跟 v1.1.0 一樣沒變。
+
 ## v1.1.0 — 2026-12-05
 
 - White text is no longer pure white. Default brightness is **88% (about `#d9d9d9`)**, a softer white that is easier on the eyes.
