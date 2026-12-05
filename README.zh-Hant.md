@@ -75,7 +75,7 @@ Gmail 內建深色用的是純白字。這支預設是 **亮度 88%，約 `#d9d9
 
 ## 市面上已有的做法——誠實寫清楚
 
-信件內文深色不是沒人寫過，這支也不是首創。如果下面哪一個更適合你，就用那一個：
+市面上已經有類似的工具，這支只是其中一個選擇。如果下面哪一個更適合你，就用那一個：
 
 - **GPT Workspace**——Docs / Sheets / Slides / Drive / Gmail 全套，Full dark 含信件內文，約 20 萬用戶，4.9 星。免費，但綁 AI 功能（Gmail 跟 Docs 裡面直接用 ChatGPT / Claude / Gemini）。
 - **Dusk — Dark mode for Gmail**——專門做 Gmail，有六種主題、三種對比。
