@@ -1,0 +1,52 @@
+/* Gmail 信件內文深色 v1.1.0
+   原理：只對信件內文區做 invert(1) hue-rotate(180deg)，
+   再把圖片、影片反轉回來，顏色色相才不會跑掉。
+   v1.1 改動：白字不再是純白 #fff，預設亮度 0.88，變成約 #d9d9d9 的柔和白，
+   比較不刺眼；Gmail 介面的寄件人、主旨也一起調成柔和白。
+   只改你看到的畫面，不改信件本身。
+*/
+
+/* 1. 信件內文：反轉 + 調暗。brightness 用變數，popup 可以調 100% / 88% / 80% */
+html.gmail-dark-body-on .a3s.aiL,
+html.gmail-dark-body-on .ii.gt .a3s,
+html.gmail-dark-body-on div.a3s {
+  filter: invert(1) hue-rotate(180deg) brightness(var(--gmail-dark-brightness, 0.88)) contrast(0.95) !important;
+  background-color: #ffffff !important;
+}
+
+/* 圖片、影片、SVG 再反轉一次，還原成原本顏色；亮度用反向補償，才不會跟著變暗 */
+html.gmail-dark-body-on .a3s img,
+html.gmail-dark-body-on .a3s video,
+html.gmail-dark-body-on .a3s svg,
+html.gmail-dark-body-on .a3s picture,
+html.gmail-dark-body-on .a3s canvas,
+html.gmail-dark-body-on .a3s [style*="background-image"] {
+  filter: invert(1) hue-rotate(180deg) brightness(var(--gmail-dark-img-brightness, 1.14)) !important;
+}
+
+/* 2. Gmail 介面太亮的白字，調成柔和白 #d8d8d8
+   .y6=寄件人 .bog=主旨 .y2=摘要 .hP=信件標題 .a3s 以外的 UI */
+html.gmail-dark-body-on .zA .y6,
+html.gmail-dark-body-on .zA .bog,
+html.gmail-dark-body-on .zA .y2,
+html.gmail-dark-body-on .hP,
+html.gmail-dark-body-on .hI,
+html.gmail-dark-body-on .ajl,
+html.gmail-dark-body-on .a4W {
+  color: #d8d8d8 !important;
+}
+
+/* 已經是深色的信：JS 偵測到後會加這個 class，就不反轉，避免深色信被翻成白色 */
+html.gmail-dark-body-on .a3s.gmail-dark-body-already-dark,
+html.gmail-dark-body-on .a3s.gmail-dark-body-already-dark img,
+html.gmail-dark-body-on .a3s.gmail-dark-body-already-dark video {
+  filter: none !important;
+}
+
+/* 使用者選了「圖片不要反轉」時，圖片保持原樣 */
+html.gmail-dark-body-on.gmail-dark-body-keep-images .a3s img,
+html.gmail-dark-body-on.gmail-dark-body-keep-images .a3s video,
+html.gmail-dark-body-on.gmail-dark-body-keep-images .a3s svg,
+html.gmail-dark-body-on.gmail-dark-body-keep-images .a3s picture {
+  filter: none !important;
+}
