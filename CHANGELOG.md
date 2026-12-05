@@ -1,6 +1,20 @@
 # Changelog
 
-> Current version: **v1.0.1** (2026-12-05). The version number looks backwards on purpose: v1.1.0 and v1.2.0 came before it, but both were abandoned and reverted to v1.0 behaviour. v1.0.1 is the latest, even though its number is lower. Entries below are newest first.
+> Current version: **v1.0.4** (2026-12-05). The version number looks backwards on purpose: v1.1.0 and v1.2.0 came before it, but both were abandoned and reverted to v1.0 behaviour. v1.0.4 is the latest, even though its number is lower. Entries below are newest first.
+
+## v1.0.4 — 2026-12-05
+
+- Darkens the whole opened-message container itself (`#202124`), so the transparent header (subject, sender, date) and reply / forward bar show dark. v1.0.2 and v1.0.3 tried to darken white sub-elements only and did not work.
+- Stops at the message list (`.zA`): sidebar and message list are not touched.
+- Submitted to Microsoft Defender, Submission ID `80836afc-78ce-4f68-97cb-670aa77fd6da`, Submitted Dec 5, 2026.
+- Remaining known issue: Reply / Forward button labels and the "To me" line are still faint. v1.0.5 tried brightening them and made no visible difference; left open for contributors.
+
+### v1.0.4 — 2026-12-05（繁體中文）
+
+- 把整封已開信的容器本身改暗成 `#202124`，透明的主旨條、回覆列自然顯示成深底。v1.0.2、v1.0.3 只改白底子元素，沒用。
+- 碰到信件列表就停，不碰側邊欄、列表。
+- 已送微軟審查，Submission ID `80836afc-78ce-4f68-97cb-670aa77fd6da`，2026-12-05 送出。
+- 還剩已知小問題：回覆、轉寄、「寄給 我」那幾個字還是太淡。v1.0.5 試著調亮沒差，留給別人接手。
 
 ## v1.0.1 — 2026-12-05
 

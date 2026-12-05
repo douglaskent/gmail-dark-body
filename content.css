@@ -1,5 +1,11 @@
-/* Gmail 信件內文深色 v1.0.1
-   v1.0 + 圖示。只暗信件內文，介面交給 Gmail 內建深色。
+/* Gmail 信件內文深色 v1.0.4（測試版，未送審、只在本機測）
+   v1.0.3 教訓：只改「計算後底色是純白」的子元素沒用，主旨條、回覆列
+   本身大多是透明底，白底是容器透出來的。
+   v1.0.4 改法：JS 把整封已開信的容器本身加上 gmail-dark-body-thread，
+   容器底色改 #202124，透明的子元素自然顯示成深底。
+   只在已開信容器跟往上最多 3 層父層加，碰到信件列表就停。
+   注意：這條只改容器本身的底色，不改裡面的 .a3s，.a3s 還是靠上面
+   那條反轉，底色白、反轉後變黑，不受這條影響。
    請先開 Gmail 內建深色（齒輪 > 主題 > Dark）。
    只改你看到的畫面，不改信件本身。
 */
@@ -27,6 +33,52 @@ html.gmail-dark-body-on .a3s.gmail-dark-body-already-dark,
 html.gmail-dark-body-on .a3s.gmail-dark-body-already-dark img,
 html.gmail-dark-body-on .a3s.gmail-dark-body-already-dark video {
   filter: none !important;
+}
+
+/* v1.0.2 新增：已開信的卡片（主旨列 div.ha、整封信 div.adn）也變暗
+   只針對已開信的卡片，不碰側邊欄、列表、搜尋列。
+   .a3s 內文已經反轉成黑底，這裡只補卡片本身的白底，避免白底淺灰字。 */
+html.gmail-dark-body-on div.ha,
+html.gmail-dark-body-on div.adn,
+html.gmail-dark-body-on div.adn .gs,
+html.gmail-dark-body-on div.adn .adB {
+  background-color: #202124 !important;
+  color: #d8d8d8 !important;
+  border-color: #3c4043 !important;
+}
+
+html.gmail-dark-body-on h2.hP,
+html.gmail-dark-body-on div.adn .gD,
+html.gmail-dark-body-on div.adn .g3,
+html.gmail-dark-body-on div.adn .go,
+html.gmail-dark-body-on div.adn .ajl {
+  color: #d8d8d8 !important;
+}
+
+/* v1.0.3 新增：JS 在已開信容器裡找到的白底 Chrome 元素
+   （主旨條整條、回覆列、回覆／轉寄按鈕），底色改 #202124、字改 #d8d8d8。
+   只在已開信容器裡加 class，不碰側邊欄、列表、.a3s 內文。 */
+html.gmail-dark-body-on .gmail-dark-body-chrome {
+  background-color: #202124 !important;
+  color: #d8d8d8 !important;
+  border-color: #3c4043 !important;
+}
+
+/* v1.0.4 新增：JS 把整封已開信的容器本身加上這個 class，底色改 #202124。
+   只改容器本身，不改裡面的 .a3s（.a3s 上面那條還是白底加反轉）。
+   容器裡主旨、寄件人、日期、回覆列的字改成 #d8d8d8，避免黑字貼在深底上看不到。 */
+html.gmail-dark-body-on .gmail-dark-body-thread {
+  background-color: #202124 !important;
+  border-color: #3c4043 !important;
+}
+
+html.gmail-dark-body-on .gmail-dark-body-thread h2.hP,
+html.gmail-dark-body-on .gmail-dark-body-thread .gD,
+html.gmail-dark-body-on .gmail-dark-body-thread .g3,
+html.gmail-dark-body-on .gmail-dark-body-thread .go,
+html.gmail-dark-body-on .gmail-dark-body-thread .ajl,
+html.gmail-dark-body-on .gmail-dark-body-thread .adB {
+  color: #d8d8d8 !important;
 }
 
 /* 使用者選了「圖片不要反轉」時，圖片保持原樣 */

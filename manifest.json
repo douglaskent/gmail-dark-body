@@ -1,1 +1,41 @@
-{"action":{"default_icon":{"16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png"},"default_popup":"popup.html","default_title":"Gmail 信件內文深色"},"content_scripts":[{"css":["content.css"],"js":["content.js"],"matches":["https://mail.google.com/*"],"run_at":"document_idle"}],"description":"讓 Gmail 網頁版信件內文變暗。請先開 Gmail 內建深色，介面由內建負責，這支只暗信件內文。只改你看到的畫面，不改信件本身。","host_permissions":["https://mail.google.com/*"],"icons":{"128":"icons/icon128.png","16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png"},"manifest_version":3,"name":"Gmail 信件內文深色","permissions":["storage"],"version":"1.0.1"}
+{
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Gmail 信件內文深色"
+  },
+  "content_scripts": [
+    {
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "讓 Gmail 網頁版信件內文與已開信主旨條、回覆列變暗（測試版）。請先開 Gmail 內建深色。只改你看到的畫面，不改信件本身。",
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "Gmail 信件內文深色",
+  "permissions": [
+    "storage"
+  ],
+  "version": "1.0.4"
+}

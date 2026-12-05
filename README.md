@@ -26,6 +26,7 @@ So Muse helped come up with the idea and wrote the code. This repository is that
 - Only runs on `mail.google.com`.
 - Only changes what **you** see. It does not change the email itself, and it does not affect the sender or other recipients.
 - When you open an email, the white background becomes black and black text becomes light text.
+- The opened message header (subject, sender, date) and the reply / forward bar at the bottom are also darkened.
 - Images and videos are inverted back, so photos do not turn into negatives.
 - Emails that are already dark are detected and skipped, so a dark email is not flipped to white.
 - The compose window is left alone — Gmail's built-in dark theme already handles it.
@@ -46,7 +47,7 @@ When you open an email now, the body is still white — that is normal, and that
 
 This is not on the Chrome Web Store yet. Install it as an unpacked extension. Easiest way — no GitHub knowledge needed:
 
-1. Download [gmail-dark.zip](gmail-dark.zip) from this repository (click the file in the file list above, then **Download**). Unzip it.
+1. Download [gmail-dark-body-v1.0.4.zip](gmail-dark-body-v1.0.4.zip) from this repository (click the file in the file list above, then **Download**). Unzip it.
 2. In Chrome, go to `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** (top left) and select the unzipped folder.
@@ -54,7 +55,7 @@ This is not on the Chrome Web Store yet. Install it as an unpacked extension. Ea
 
 You can also download the whole repository (Code → Download ZIP) and unzip that instead — the zip above is inside it too.
 
-Full steps, including Edge / Brave, upgrading to v1.0.1, and turning on Gmail's built-in dark theme first: [docs/INSTALL.en.md](docs/INSTALL.en.md) / [docs/INSTALL.zh-Hant.md](docs/INSTALL.zh-Hant.md)
+Full steps, including Edge / Brave, upgrading to v1.0.4, and turning on Gmail's built-in dark theme first: [docs/INSTALL.en.md](docs/INSTALL.en.md) / [docs/INSTALL.zh-Hant.md](docs/INSTALL.zh-Hant.md)
 
 > First turn on Gmail's built-in dark theme, otherwise only the email body will be dark and the rest will still be white: Gmail → gear icon → Theme → View all → **Dark** → Save.
 
@@ -63,7 +64,7 @@ Full steps, including Edge / Brave, upgrading to v1.0.1, and turning on Gmail's 
 Click the extension icon in Chrome, then:
 
 - **Email body dark** — turn the whole thing on or off.
-- No brightness control in v1.0.1 — v1.0 only darkens the body.
+- No brightness control in v1.0.4 — v1.0 only darkens the body.
 - **Don't invert images back** — leave this off in most cases. Turning it on makes white-background logos look brighter.
 
 If one email looks wrong, turn the extension off for that email and turn it back on after. Some senders write unusual HTML, and inversion has limits.
@@ -75,25 +76,23 @@ If one email looks wrong, turn the extension off for that email and turn it back
 3. White-background logos can look brighter if you choose not to invert images back. The default (invert images back) is more natural for most emails.
 4. Web only. It does not affect the Gmail app on phones. Android Gmail already does a partial inversion of email bodies.
 
-## Known issue in v1.0.1 — help wanted
+## Known issue in v1.0.4 — help wanted
 
-v1.0.1 has one small, known gap, and I am leaving it open for anyone who wants to take it over.
+v1.0.4 fixed the white header and footer (see below), but some text is still too faint, and I am leaving that open for anyone who wants to take it over.
 
-**What happens:** v1.0.1 only darkens the email body (`.a3s`). When you open an email, the body goes black, but the rest of the opened message does not:
+**What happens:** the opened message header and the reply / forward bar are dark now, but a few pieces of text in them are faint:
 
-- The header of the opened message — subject, sender, date — stays on a white background. The subject text is light grey on white, and is almost unreadable.
-- The reply / forward bar at the bottom also stays white.
+- The **Reply** and **Forward** button labels at the bottom.
+- The small **"To me"** line under the sender ("寄給 我") and the date line.
 
-So the body is dark, but the white header and footer around it are still bright. For someone who needs dark mode, that white strip is the part that still hurts.
-
-**What was already tried, and did not work:**
+**What was already tried:**
 
 - v1.0.2 (test only, never submitted): darkened `div.ha` / `div.adn` in CSS. It darkened the sender row, but `div.ha` turned out to be only the narrow box around the subject text, not the full-width header strip. The result was worse — the subject looked like white text on a black highlight bar, on a white background.
 - v1.0.3 (test only, never submitted): used JavaScript to find the smallest ancestor containing both `h2.hP` and `.adn`, then darkened any pure-white element inside that container. The header and the footer still did not go dark.
+- v1.0.4 (submitted to Microsoft, Submission ID `80836afc-78ce-4f68-97cb-670aa77fd6da`): darkened the whole opened-message container itself (`#202124`), so the transparent header and footer show dark. That worked — the header and footer are dark now.
+- v1.0.5 (test only, never submitted): changed the header text from `#d8d8d8` to pure white, set the reply buttons to `opacity: 1`, and added `brightness(1.15)` to the body inversion. It made no visible difference to Reply / Forward / "To me" — those colours are not controlled by the classes or `button` elements that were changed, so that route did not land.
 
-Both test versions are not in this repository. The submitted version is still v1.0.1.
-
-**If you want to fix it:** the relevant files are `content.css` and `content.js`. The body rule is the `filter: invert(1)` rule on `.a3s`. The missing part is the opened-message chrome around it — the full-width subject strip and the reply bar — without touching the sidebar or the message list (an earlier attempt that darkened the whole page made the sidebar text unreadable, so that route is already ruled out). Gmail's short class names change, so a fix that depends on one class name alone is fragile. Pull requests are welcome.
+**If you want to fix it:** the relevant files are `content.css` and `content.js`. The faint text is in the opened-message header and reply bar, outside `.a3s`. A fix needs to find what actually controls the colour / opacity of those three pieces (Reply, Forward, "To me") — guessing class names did not work. Pull requests are welcome.
 
 No screenshots are included with this issue on purpose — the original screenshots contained personal email details.
 
@@ -110,8 +109,8 @@ This is not the first tool to darken Gmail email bodies, and this README does no
 
 - **Smallest scope:** only Gmail, only the email body. No AI, no account, no extra features.
 - **Open source:** you can read all the code. Nothing is sent anywhere.
-- **Smallest scope, v1.0 behaviour:** only the email body is darkened. No brightness control in v1.0.1.
-- **Works with Gmail's built-in dark theme:** turn Gmail's own Dark theme on first, and this extension only adds the email body on top. (v1.0.1, no brightness control.)
+- **Smallest scope, v1.0 behaviour:** only the email body is darkened, plus the opened-message header and reply bar in v1.0.4. No brightness control in v1.0.4.
+- **Works with Gmail's built-in dark theme:** turn Gmail's own Dark theme on first, and this extension only adds the email body on top. (v1.0.4, no brightness control.)
 
 If you want an all-in-one tool, GPT Workspace or Dark Reader may suit you better. If you want the smallest tool that does this one job, this is it.
 
@@ -127,16 +126,16 @@ GitHub Sponsors only — no other donation account is set up for this project.
 
 ## Files
 
-- `gmail-dark.zip` — Ready-to-install v1.0.1 package, the same file submitted to Microsoft (SHA256 `cdff2862cceeac069ec4890d4b1c5a4473d93269f2b671c8f701e28e29a1d0d3`, 7,378 bytes)
+- `gmail-dark-body-v1.0.4.zip` — Ready-to-install v1.0.4 package, the same file submitted to Microsoft (SHA256 `a4911b151a7c2a68ebbf85e3f2f37b5b6dc549d7fc5631e4acd3aa0dc26910d0`, 10,814 bytes; Submission ID `80836afc-78ce-4f68-97cb-670aa77fd6da`, Submitted Dec 5, 2026)
 - `manifest.json` — Extension settings, Manifest V3
-- `content.js` — On/off logic and already-dark email detection
-- `content.css` — Email body inversion styles
+- `content.js` — On/off logic, already-dark email detection, and opened-message container darkening
+- `content.css` — Email body inversion styles and opened-message header / reply bar styles
 - `popup.html` / `popup.js` — The small toggle popup
 - `docs/INSTALL.en.md` / `docs/INSTALL.zh-Hant.md` — Detailed install guides
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). Current version: **v1.0.1**.
+See [CHANGELOG.md](CHANGELOG.md). Current version: **v1.0.4**.
 
 ## License
 
