@@ -1,7 +1,5 @@
 # Gmail Email Body Dark Mode
 
-> **Status:** v1.0.4 is currently under review by Microsoft Defender (Submission ID `80836afc-78ce-4f68-97cb-670aa77fd6da`). Awaiting verification.
-
 [繁體中文版](README.zh-Hant.md) | [Install — English](docs/INSTALL.en.md) | [安裝說明 — 繁體中文](docs/INSTALL.zh-Hant.md)
 
 A small Chrome extension. It does one thing: it makes the email body dark in Gmail on the web.
