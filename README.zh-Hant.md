@@ -1,5 +1,7 @@
 # Gmail 信件內文深色
 
+> **目前狀態：** v1.0.4 已送微軟 Defender 審查驗證中（Submission ID `80836afc-78ce-4f68-97cb-670aa77fd6da`），等驗證結果。
+
 [English](README.md) | [安裝說明 — 繁體中文](docs/INSTALL.zh-Hant.md) | [Install — English](docs/INSTALL.en.md)
 
 一支很小的 Chrome 擴充功能，只做一件事：讓 Gmail 網頁版的信件內文也變暗。
