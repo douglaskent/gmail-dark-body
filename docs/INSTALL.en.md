@@ -16,7 +16,7 @@ Turn on Gmail's built-in dark theme first. Otherwise only the email body will be
 
 ## Chrome
 
-1. Download this repository: **Code → Download ZIP**, then unzip it.
+1. Download [gmail-dark-body-v1.0.4.zip](../gmail-dark-body-v1.0.4.zip) from the repository, then unzip it. Do not download the whole repository for now — it is missing the icons folder.
 2. Keep the unzipped folder somewhere you will not delete or move. Chrome reads the extension directly from that folder.
 3. In Chrome, type `chrome://extensions` in the address bar and press Enter.
 4. Turn on **Developer mode** at the top right.

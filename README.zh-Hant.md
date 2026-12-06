@@ -52,7 +52,7 @@ Gmail 網頁版內建深色只暗介面，信件內文還是白的。而且內�
 4. 左上角點「載入未封裝項目」，選剛解壓縮的資料夾。
 5. 回 Gmail 按重新整理，就生效了。
 
-也可以下載整個 repo，Code 再點 Download ZIP，再解壓縮，那個 zip 也在裡面。
+先不要下載整個 repo，裡面目前缺圖示資料夾，請只下載上面那個 v1.0.4 zip 就好。
 
 完整步驟，含 Edge / Brave、升級到 v1.0.4 要先移除舊版、先開 Gmail 內建深色主題：[docs/INSTALL.zh-Hant.md](docs/INSTALL.zh-Hant.md) / [docs/INSTALL.en.md](docs/INSTALL.en.md)
 

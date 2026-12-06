@@ -19,7 +19,7 @@
 
 ## Chrome
 
-1. 下載這個 repo：**Code → Download ZIP**，解壓縮。
+1. 下載 repo 裡的 [gmail-dark-body-v1.0.4.zip](../gmail-dark-body-v1.0.4.zip)，解壓縮。先不要下載整個 repo，目前缺圖示資料夾。
 2. 解壓縮後的資料夾放著不要刪、不要搬，Chrome 是直接讀那個資料夾的。
 3. Chrome 網址列打 `chrome://extensions`，按 Enter。
 4. 右上角打開「開發人員模式」。

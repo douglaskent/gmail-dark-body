@@ -52,7 +52,7 @@ This is not on the Chrome Web Store yet. Install it as an unpacked extension. Ea
 4. Click **Load unpacked**, top left, and select the unzipped folder.
 5. Go back to Gmail and refresh.
 
-You can also download the whole repository — Code, then Download ZIP — and unzip that instead. The zip above is inside it too.
+Do not download the whole repository for now — it is missing the icons folder. Download the v1.0.4 zip above instead.
 
 Full steps, including Edge / Brave, upgrading to v1.0.4, and turning on Gmail's built-in dark theme first: [docs/INSTALL.en.md](docs/INSTALL.en.md) / [docs/INSTALL.zh-Hant.md](docs/INSTALL.zh-Hant.md)
 
