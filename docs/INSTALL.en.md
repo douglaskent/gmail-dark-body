@@ -47,8 +47,8 @@ Go to `chrome://extensions`, find the extension, and click **Remove**. Nothing i
 
 ## Troubleshooting
 
-- **Nothing changed after install:** refresh Gmail (F5). Gmail loads emails dynamically; a refresh is needed the first time.
-- **The interface is still white:** you skipped the first step. Turn on Gmail's built-in Dark theme (see above).
-- **One email looks wrong:** click the extension icon and turn **Email body dark** off, read the email, then turn it back on. Some senders write unusual HTML.
-- **Images look like negatives:** make sure **Don't invert images back** is off in the popup. That is the default.
-- **Chrome says the extension is disabled after a restart:** unpacked extensions need Developer mode to stay on. Turn it back on at `chrome://extensions`.
+- Nothing changed after install: refresh Gmail (F5). Gmail loads emails dynamically; a refresh is needed the first time.
+- The interface is still white: you skipped the first step. Turn on Gmail's built-in Dark theme (see above).
+- One email looks wrong: click the extension icon and turn Email body dark off, read the email, then turn it back on. Some senders write unusual HTML.
+- Images look like negatives: make sure Don't invert images back is off in the popup. That is the default.
+- Chrome says the extension is disabled after a restart: unpacked extensions need Developer mode to stay on. Turn it back on at `chrome://extensions`.
